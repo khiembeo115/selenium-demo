@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selenium Demo Shop · Modern</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="topbar glass">
+        <div class="brand" data-test="brand">
+            <span class="logo">🪄</span>
+            <span>Selenium Demo Shop</span>
+            <span class="badge">MODERN</span>
+        </div>
+        <nav class="nav">
+            <a href="#home" data-test="nav-home">Trang chủ</a>
+            <a href="#search" data-test="nav-search">Tìm kiếm</a>
+            <a href="#links" data-test="nav-links">10 Liên kết</a>
+            <a href="#login" data-test="nav-login">Đăng nhập</a>
+            <a href="#register" data-test="nav-register" class="btn btn-primary">Đăng ký</a>
+            <button id="theme-toggle" aria-label="Đổi giao diện" class="icon-btn" data-test="theme-toggle">🌙</button>
+            <a href="#checkout" class="cart chip" data-test="nav-cart">🛒 <span data-test="cart-count">0</span></a>
+        </nav>
+    </header>
+
+    <main id="app">
+        <!-- Hero -->
+        <section id="home" class="page active">
+            <div class="hero gradient-1">
+                <div class="hero-content">
+                    <h1>Thực hành Selenium IDE trên giao diện <span class="hl">đẹp & hiện đại</span></h1>
+                    <p class="muted">Trang demo tối ưu cho test tự động: đăng nhập, đăng ký, tìm kiếm nâng cao, chi tiết sản phẩm, giỏ hàng, checkout và playground 10 liên kết.</p>
+                    <div class="hero-actions">
+                        <a href="#search" class="btn btn-primary" data-test="cta-search">Bắt đầu tìm kiếm</a>
+                        <a href="#login" class="btn btn-ghost">Đăng nhập demo</a>
+                    </div>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-num" data-test="stat-products">6</div>
+                            <div class="stat-label">Sản phẩm mẫu</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num">10</div>
+                            <div class="stat-label">Liên kết test</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num">5+</div>
+                            <div class="stat-label">Use cases phổ biến</div>
+                        </div>
+                    </div>
+                    <div class="banner" data-test="welcome-banner" hidden></div>
+                </div>
+                <div class="hero-visual floaty">
+                    <div class="blob b1"></div>
+                    <div class="blob b2"></div>
+                    <div class="blob b3"></div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Sản phẩm nổi bật</h2>
+            <div class="grid" id="home-products" data-test="home-products"></div>
+        </section>
+
+        <!-- Login -->
+        <section id="login" class="page">
+            <div class="card-lg glass">
+                <h2>Đăng nhập</h2>
+                <p class="muted">Demo credential: <code data-test="demo-cred">test@example.com / 123456</code></p>
+                <form id="login-form" data-test="login-form" class="form-grid">
+                    <label>
+                        Email
+                        <input type="email" id="login-email" name="email" placeholder="email@example.com" required data-test="login-email" autocomplete="username">
+                    </label>
+                    <label>
+                        Mật khẩu
+                        <input type="password" id="login-password" name="password" placeholder="••••••" required data-test="login-password" autocomplete="current-password">
+                    </label>
+                    <button type="submit" class="btn btn-primary" data-test="login-submit">Đăng nhập</button>
+                    <div class="error" id="login-error" data-test="login-error" hidden>Email hoặc mật khẩu không đúng.</div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Register -->
+        <section id="register" class="page">
+            <div class="card-lg glass">
+                <h2>Tạo tài khoản</h2>
+                <form id="register-form" data-test="register-form" class="form-grid">
+                    <label>
+                        Họ tên
+                        <input type="text" name="fullname" placeholder="Nguyễn Văn A" required data-test="reg-fullname" autocomplete="name">
+                    </label>
+                    <label>
+                        Email
+                        <input type="email" name="email" placeholder="email@example.com" required data-test="reg-email" autocomplete="email">
+                    </label>
+                    <label>
+                        Số điện thoại
+                        <input type="tel" name="phone" placeholder="09xxxxxxxx" required data-test="reg-phone" autocomplete="tel">
+                    </label>
+                    <label>
+                        Mật khẩu
+                        <input type="password" name="password" minlength="6" placeholder="Tối thiểu 6 ký tự" required data-test="reg-password" autocomplete="new-password">
+                    </label>
+                    <label>
+                        Giới tính
+                        <select name="gender" data-test="reg-gender">
+                            <option value="">-- Chọn --</option>
+                            <option value="male">Nam</option>
+                            <option value="female">Nữ</option>
+                            <option value="other">Khác</option>
+                        </select>
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" name="tos" data-test="reg-tos"> Tôi đồng ý với điều khoản
+                    </label>
+                    <button type="submit" class="btn btn-primary" data-test="reg-submit">Tạo tài khoản</button>
+                    <div class="error" id="reg-error" data-test="reg-error" hidden></div>
+                    <div class="success" id="reg-success" data-test="reg-success" hidden>Tạo tài khoản thành công!</div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Search & Advanced Search -->
+        <section id="search" class="page">
+            <div class="card-lg glass">
+                <h2>Tìm kiếm sản phẩm</h2>
+                <div class="searchbar">
+                    <input type="text" id="q" placeholder="Nhập từ khoá, ví dụ: áo thun" data-test="search-input">
+                    <button id="btn-search" class="btn btn-primary" data-test="search-button">Tìm kiếm</button>
+                </div>
+                <details class="filters">
+                    <summary>Bộ lọc nâng cao</summary>
+                    <div class="filter-grid">
+                        <label>
+                            Danh mục
+                            <select id="filter-category" data-test="filter-category">
+                                <option value="">Tất cả</option>
+                                <option value="ao">Áo</option>
+                                <option value="quan">Quần</option>
+                                <option value="phukien">Phụ kiện</option>
+                            </select>
+                        </label>
+                        <label>
+                            Giá tối đa (₫)
+                            <input type="number" id="filter-price" min="0" step="10000" placeholder="VD 200000" data-test="filter-price">
+                        </label>
+                        <label class="checkbox">
+                            <input type="checkbox" id="filter-sale" data-test="filter-sale"> Chỉ xem hàng đang giảm giá
+                        </label>
+                    </div>
+                </details>
+                <div class="result-info chip">
+                    <span data-test="results-count">0</span> kết quả
+                </div>
+                <div class="grid" id="results" data-test="results-grid"></div>
+            </div>
+        </section>
+
+        <!-- Product Detail -->
+        <section id="product" class="page">
+            <a href="#search" class="back chip" data-test="back-to-search">← Quay lại tìm kiếm</a>
+            <div id="product-detail" class="product-detail card-lg glass" data-test="product-detail">
+                <div class="p-head">
+                    <div class="p-thumb skeleton"></div>
+                    <div class="p-meta">
+                        <h2 data-test="product-name">Tên sản phẩm</h2>
+                        <p class="price" data-test="product-price">₫0</p>
+                        <p class="muted" data-test="product-description">Mô tả sản phẩm.</p>
+                    </div>
+                </div>
+                <div class="p-actions">
+                    <button id="btn-add-cart" class="btn btn-primary" data-test="add-to-cart">Thêm vào giỏ</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout -->
+        <section id="checkout" class="page">
+            <div class="card-lg glass">
+                <h2 data-test="checkout-title">Thanh toán</h2>
+                <p>Giỏ hàng của bạn có <strong data-test="cart-items">0</strong> sản phẩm.</p>
+                <button id="btn-pay" class="btn btn-primary" data-test="btn-pay">Tiến hành thanh toán</button>
+                <div id="pay-result" class="success" data-test="pay-result" hidden>Đơn hàng đã được tạo!</div>
+            </div>
+        </section>
+
+        <!-- 10 Links Playground -->
+        <section id="links" class="page">
+            <div class="card-lg glass">
+                <h2>10 Liên kết</h2>
+                <ol class="links-list">
+                    <li><a href="#dest-1" class="plink" data-test="plink-1">Giới thiệu</a></li>
+                    <li><a href="#dest-2" class="plink" data-test="plink-2">Điều khoản</a></li>
+                    <li><a href="#dest-3" class="plink" data-test="plink-3">Chính sách bảo mật</a></li>
+                    <li><a href="#dest-4" class="plink" data-test="plink-4">Hỏi đáp</a></li>
+                    <li><a href="#dest-5" class="plink" data-test="plink-5">Liên hệ</a></li>
+                    <li><a href="#dest-6" class="plink" data-test="plink-6">Tuyển dụng</a></li>
+                    <li><a href="#dest-7" class="plink" data-test="plink-7">Cửa hàng</a></li>
+                    <li><a href="#dest-8" class="plink" data-test="plink-8">Ưu đãi</a></li>
+                    <li><a href="#dest-9" class="plink" data-test="plink-9">Sự kiện</a></li>
+                    <li><a href="#dest-10" class="plink" data-test="plink-10">Blog</a></li>
+                </ol>
+                <div class="panel">
+                    <h3 data-test="link-dest-title">Điểm đến</h3>
+                    <p data-test="link-dest">Hãy bấm một liên kết ở trên.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <small>&copy; 2025 Selenium Demo Shop · Bản Modern để học tập.</small>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
